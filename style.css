@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* ========== 全局样式 ========== */
 * {
   box-sizing: border-box;
@@ -298,3 +299,305 @@ body {
 .status.error {
   color: var(--error-border);
 }
+=======
+/* ========== 全局样式 ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* 主色调：深蓝绿 + 米白背景 */
+  --bg-main: #f5f0e8;
+  --bg-board: #ffffff;
+  --border-light: #e8e4dc;
+  --border-strong: #2d5a4a;
+  --text-primary: #1a2e28;
+  --text-secondary: #5a6b65;
+  --accent: #2d5a4a;
+  --accent-hover: #3d7a65;
+  --cell-fixed: #1a2e28;
+  --cell-user: #2d5a4a;
+  --error-bg: #fde8e8;
+  --error-border: #c94a4a;
+  --highlight: #e8f4f0;
+  --selected: #c8e6d8;
+  --shadow: rgba(45, 90, 74, 0.12);
+}
+
+body {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  /*  subtle 背景纹理 */
+  background-image: 
+    radial-gradient(ellipse at 20% 20%, rgba(45, 90, 74, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(45, 90, 74, 0.04) 0%, transparent 50%);
+}
+
+/* ========== 主容器 ========== */
+.container {
+  max-width: 520px;
+  width: 100%;
+}
+
+/* ========== 标题 ========== */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ========== 控制面板 ========== */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--bg-board);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-group label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+#difficulty {
+  padding: 8px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#difficulty:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+/* ========== 按钮 ========== */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+
+.btn-secondary:hover {
+  background: var(--border-light);
+}
+
+/* ========== 数独棋盘 ========== */
+.board-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0;
+  width: min(90vw, 400px);
+  aspect-ratio: 1;
+  max-width: 400px;
+  background: var(--text-primary);
+  padding: 3px;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+/* 每个单元格 */
+.cell {
+  background: var(--bg-board);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(14px, 4vw, 22px);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: 1px solid var(--border-light);
+  aspect-ratio: 1;
+}
+
+/* 宫格粗线：第 3、6 列右侧，第 3、6 行下侧 */
+.cell:nth-child(3n) {
+  border-right-width: 2px;
+  border-right-color: var(--border-strong);
+}
+
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--border-strong);
+}
+
+/* 最外框 */
+.cell:nth-child(9n) {
+  border-right-width: 2px;
+  border-right-color: var(--border-strong);
+}
+
+.cell:nth-child(n+73) {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--border-strong);
+}
+
+/* 固定数字（题目给出的） */
+.cell.fixed {
+  color: var(--cell-fixed);
+  font-weight: 600;
+  cursor: default;
+  background: #faf9f7;
+}
+
+.cell.fixed:hover {
+  background: #faf9f7;
+}
+
+/* 用户填写的数字 */
+.cell.user {
+  color: var(--cell-user);
+}
+
+/* 当前选中的格子 */
+.cell.selected {
+  background: var(--selected) !important;
+}
+
+/* 与选中格同行/列/宫的高亮 */
+.cell.highlight {
+  background: var(--highlight);
+}
+
+.cell.fixed.highlight {
+  background: #e8f0ed;
+}
+
+/* 错误状态（冲突） */
+.cell.error {
+  background: var(--error-bg) !important;
+  color: var(--error-border);
+  border-color: var(--error-border);
+}
+
+/* ========== 数字键盘 ========== */
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-width: 280px;
+  margin: 0 auto 20px;
+}
+
+.num-btn {
+  padding: 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-board);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+.num-btn:hover {
+  background: var(--highlight);
+  border-color: var(--accent);
+}
+
+.num-btn-clear {
+  grid-column: span 2;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ========== 状态提示 ========== */
+.status {
+  text-align: center;
+  min-height: 24px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.status.success {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.status.error {
+  color: var(--error-border);
+}
+>>>>>>> cc94d0aad1d8afc35bd9b33f6eecc086eed594c2
