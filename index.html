@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数独小游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题区域 -->
+    <header class="header">
+      <h1>数独</h1>
+      <p class="subtitle">填入 1-9，使每行、每列、每宫格内数字不重复</p>
+    </header>
+
+    <!-- 控制面板 -->
+    <div class="controls">
+      <div class="control-group">
+        <label for="difficulty">难度：</label>
+        <select id="difficulty">
+          <option value="easy">简单</option>
+          <option value="medium">中等</option>
+          <option value="hard">困难</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="autoCheck" checked>
+          自动检查错误
+        </label>
+      </div>
+      <button type="button" class="btn btn-primary" id="newGame">新游戏</button>
+      <button type="button" class="btn btn-secondary" id="resetGame">重置</button>
+    </div>
+
+    <!-- 数独棋盘容器 -->
+    <div class="board-wrapper">
+      <div id="sudokuBoard" class="sudoku-board"></div>
+    </div>
+
+    <!-- 数字选择面板（移动端或点击输入时使用） -->
+    <div class="number-pad" id="numberPad">
+      <button type="button" class="num-btn" data-num="1">1</button>
+      <button type="button" class="num-btn" data-num="2">2</button>
+      <button type="button" class="num-btn" data-num="3">3</button>
+      <button type="button" class="num-btn" data-num="4">4</button>
+      <button type="button" class="num-btn" data-num="5">5</button>
+      <button type="button" class="num-btn" data-num="6">6</button>
+      <button type="button" class="num-btn" data-num="7">7</button>
+      <button type="button" class="num-btn" data-num="8">8</button>
+      <button type="button" class="num-btn" data-num="9">9</button>
+      <button type="button" class="num-btn num-btn-clear" data-num="0">清除</button>
+    </div>
+
+    <!-- 状态提示 -->
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
